@@ -1,0 +1,16 @@
+# Local Postgres only. The apps run on the host with `pnpm dev`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    # The default bridge avoids allocating a subnet, which fails on hosts running many Compose projects.
+    network_mode: bridge
+    environment:
+      POSTGRES_USER: recast
+      POSTGRES_PASSWORD: recast
+      POSTGRES_DB: recast
+    ports:
+      - '127.0.0.1:5470:5432'
+    volumes:
+      - recast-pg:/var/lib/postgresql/data
+volumes:
+  recast-pg:

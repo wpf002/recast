@@ -1,0 +1,350 @@
+/* Shared layout for the header, footer, and the static sections under the converter. */
+.header {
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s4) var(--s5);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: var(--s2);
+}
+
+.nav a {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-inner);
+  color: var(--hero-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+
+.nav a:hover {
+  color: var(--hero-text);
+  background: var(--hero-raised);
+}
+
+.header :focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+.title {
+  font-size: var(--fs-hero);
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 60ch;
+  text-wrap: balance;
+  margin: var(--s4) auto 0;
+  color: var(--hero-muted);
+}
+
+/* A plain band for pages without the converter */
+.plainBand {
+  position: relative;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  text-align: center;
+  padding: var(--s7) var(--s5) var(--s8);
+  border-bottom: 3px solid transparent;
+  border-image: var(--pour) 1;
+}
+
+.plainBand a {
+  color: var(--hero-accent);
+}
+
+.sections {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s8) var(--s5) var(--s9);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+}
+
+.sectionTitle {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--s5);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 32px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+a.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.chip svg {
+  color: var(--text-muted);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+/* Cards grow to fill the last row, so the grid never ends on an empty slot. */
+.cards > .card {
+  flex: 1 1 296px;
+}
+
+.pairCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+
+.card {
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.cardTitle {
+  font-size: var(--fs-md);
+}
+
+.count {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardText {
+  max-width: 62ch;
+  color: var(--text-muted);
+  margin-bottom: var(--s4);
+}
+
+.subhead {
+  margin: var(--s4) 0 var(--s2);
+  font-family: var(--font-ui);
+  font-stretch: 100%;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--s8);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--s4);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-inner);
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+}
+
+.steps h3 {
+  font-size: var(--fs-md);
+}
+
+.steps p,
+.prose p {
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.prose p + p {
+  margin-top: var(--s3);
+}
+
+/* Format index */
+.formatList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.formatRow {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--s5);
+  padding: var(--s5);
+  scroll-margin-top: var(--s5);
+}
+
+.formatRow + .formatRow {
+  border-top: 1px solid var(--border);
+}
+
+.formatRow:target {
+  background: var(--accent-soft);
+}
+
+.bigTag {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: var(--radius-inner);
+  background: var(--surface-sunk);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.formatName {
+  font-family: var(--font-ui);
+  font-stretch: 100%;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s5);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.footerInner nav {
+  display: flex;
+  gap: var(--s4);
+}
+
+.footerInner a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .headerInner {
+    padding: var(--s3) var(--s4);
+  }
+
+  .sections {
+    padding: var(--s7) var(--s4) var(--s8);
+    gap: var(--s7);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--s7);
+  }
+
+  .pairCards {
+    grid-template-columns: 1fr;
+  }
+
+  .formatRow {
+    grid-template-columns: 1fr;
+    gap: var(--s3);
+  }
+
+  .bigTag {
+    width: 96px;
+  }
+
+  .hideSmall {
+    display: none;
+  }
+}

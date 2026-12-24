@@ -1,0 +1,101 @@
+/*
+  Recast design tokens. The name is a foundry term, so the palette is one:
+  sand-mold neutrals, soot ink, and a single molten accent. Components use
+  these variables only; no raw color values outside this file.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Neutrals: warm, slightly yellow-gray, like casting sand */
+  --bg: #f3efe8;
+  --surface: #fcfaf6;
+  --surface-sunk: #ebe6dd;
+  --border: #d6cfc2;
+  --border-strong: #8a8172;
+  --text: #1b1916;
+  --text-muted: #5a544a;
+
+  /* The one accent: molten metal. Primary action and active state only. */
+  --accent: #b83d08;
+  --accent-hover: #9c3306;
+  --accent-fg: #ffffff;
+  --accent-soft: #f8e3d4;
+  --accent-text: #a23607;
+
+  --danger: #a8231c;
+  --danger-soft: #f9e1de;
+
+  /* The crucible: the dark band behind the page title */
+  --hero-bg: #1e1b18;
+  --hero-raised: #2b2723;
+  --hero-border: #776e62;
+  --hero-text: #f6f1e9;
+  --hero-muted: #bdb4a6;
+  --hero-accent: #ff8a3d;
+  --pour: linear-gradient(90deg, #ff6a1a, #ffb347 45%, #ff6a1a);
+  --pour-sheen: linear-gradient(
+    90deg,
+    transparent,
+    #ff8a3d 40%,
+    #ffb347 50%,
+    #ff8a3d 60%,
+    transparent
+  );
+
+  --shadow-card: 0 1px 2px rgb(27 25 22 / 0.06), 0 12px 32px -12px rgb(27 25 22 / 0.28);
+  --shadow-pop: 0 2px 6px rgb(27 25 22 / 0.1), 0 24px 48px -16px rgb(27 25 22 / 0.4);
+
+  /* Spacing: 4px base */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  /* Type: five sizes */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-hero: clamp(32px, 5.2vw, 46px);
+
+  --font-ui:
+    'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', var(--font-ui);
+
+  --radius: 6px;
+  --radius-inner: 4px;
+  --content: 1040px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131110;
+    --surface: #211e1b;
+    --surface-sunk: #191614;
+    --border: #3b362f;
+    --border-strong: #8a8172;
+    --text: #f3eee6;
+    --text-muted: #b1a899;
+
+    --accent: #ff8a3d;
+    --accent-hover: #ffa262;
+    --accent-fg: #1f0f04;
+    --accent-soft: #3a2414;
+    --accent-text: #ff9a57;
+
+    --danger: #ff8f85;
+    --danger-soft: #3d1c19;
+
+    --hero-bg: #1c1917;
+    --hero-raised: #2b2723;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+  }
+}

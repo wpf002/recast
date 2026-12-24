@@ -1,0 +1,507 @@
+/* ---- The crucible: dark band with the title and the pair pickers ---- */
+.band {
+  position: relative;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.bandInner {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s7) var(--s5) calc(var(--s8) + var(--s7));
+  text-align: center;
+}
+
+.pourLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pour);
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s6);
+}
+
+.pairWord {
+  font-size: var(--fs-lg);
+  color: var(--hero-muted);
+}
+
+/* ---- The mold: the card files go into ---- */
+.stage {
+  max-width: calc(880px + 2 * var(--s5));
+  margin: calc(-1 * var(--s8)) auto 0;
+  padding: 0 var(--s5);
+  position: relative;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms var(--ease-out);
+}
+
+.card[data-dragging] {
+  border-color: var(--accent);
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--s4);
+  padding: var(--s7) var(--s5);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-inner);
+  text-align: center;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.card[data-dragging] .drop {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.dropTitle {
+  margin-top: var(--s4);
+  font-size: var(--fs-lg);
+}
+
+.drop .primary {
+  margin-top: var(--s5);
+}
+
+.dropHint {
+  margin-top: var(--s4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* ---- Buttons ---- */
+.primary,
+.secondary,
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  border-radius: var(--radius);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.primary {
+  height: 48px;
+  padding: 0 var(--s5);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.primary:active:not(:disabled),
+.download:active {
+  transform: translateY(1px);
+}
+
+.primary:disabled {
+  border-color: var(--border);
+  background: var(--surface-sunk);
+  color: var(--text-muted);
+}
+
+.secondary {
+  height: 40px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.secondary:disabled {
+  opacity: 0.55;
+}
+
+.download {
+  height: 40px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: var(--fs-sm);
+}
+
+.download:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.linkButton {
+  padding: var(--s2);
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkButton:hover {
+  color: var(--text);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--surface-sunk);
+  color: var(--text);
+}
+
+.iconButton[aria-expanded='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.iconButton:disabled {
+  opacity: 0.4;
+}
+
+/* ---- File list ---- */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  padding: var(--s4);
+  border-bottom: 1px solid var(--border);
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.tag,
+.toTag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 64px;
+  height: 40px;
+  padding: 0 var(--s2);
+  border-radius: var(--radius-inner);
+  background: var(--surface-sunk);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tag[data-done] {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.file {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.meta {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex: none;
+}
+
+.toWord {
+  margin-right: var(--s1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.problem {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s3) 0 0 calc(64px + var(--s4));
+  font-size: var(--fs-sm);
+  color: var(--danger);
+}
+
+.problem svg {
+  flex: none;
+}
+
+/* Progress reads as metal being poured: molten while it moves. */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--surface-sunk);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--pour);
+  transform-origin: left;
+  transition: transform 250ms var(--ease-out);
+}
+
+.progress[data-indeterminate] span {
+  background: var(--pour-sheen);
+  animation: flow 1.2s linear infinite;
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Options ---- */
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: var(--s4) var(--s5);
+  margin-top: var(--s4);
+  padding: var(--s4);
+  border-radius: var(--radius-inner);
+  background: var(--surface-sunk);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.field label,
+.check {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  height: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  font-size: var(--fs-md);
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--text);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: center;
+  gap: 2px var(--s2);
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.check .hint {
+  grid-column: 2;
+}
+
+/* ---- Footer of the card ---- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s4);
+}
+
+.actionsStart,
+.actionsEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.actionsNote {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.notice {
+  padding: var(--s3) var(--s4) 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+.banner .linkButton {
+  margin-left: auto;
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .bandInner {
+    padding: var(--s6) var(--s4) calc(var(--s8) + var(--s6));
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .pair > div {
+    display: block;
+  }
+
+  .pair > div > button {
+    width: 100%;
+  }
+
+  .stage {
+    padding: 0 var(--s3);
+  }
+
+  .drop {
+    margin: var(--s3);
+    padding: var(--s6) var(--s4);
+  }
+
+  .rowMain {
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+
+  .file {
+    flex-basis: calc(100% - 64px - var(--s3));
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .problem {
+    margin-left: 0;
+  }
+
+  .actions,
+  .actionsEnd {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actionsStart {
+    justify-content: space-between;
+  }
+}

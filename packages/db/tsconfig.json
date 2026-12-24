@@ -1,0 +1,4 @@
+{
+  "extends": "@recast/config/tsconfig.base.json",
+  "include": ["src", "prisma.config.ts"]
+}

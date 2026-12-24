@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum JobStatus {
+  QUEUED
+  PROCESSING
+  DONE
+  FAILED
+  EXPIRED
+}
+
+/// One file conversion. Files live on disk under DATA_DIR/jobs/<id>.
+model Job {
+  id            String    @id @default(uuid()) @db.Uuid
+  status        JobStatus @default(QUEUED)
+  sourceFormat  String
+  targetFormat  String
+  /// Display name only. Never used to build a filesystem path.
+  originalName  String
+  inputBytes    BigInt
+  outputBytes   BigInt?
+  outputName    String?
+  /// Stored file extension of the result (differs from targetFormat when pages are zipped).
+  outputExt     String?
+  options       Json      @default("{}")
+  /// Engine ids, in order, chosen by the planner.
+  plan          String[]
+  progress      Int       @default(0)
+  error         String?
+  createdAt     DateTime  @default(now())
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  expiresAt     DateTime
+
+  @@index([status, createdAt])
+  @@index([expiresAt])
+}
