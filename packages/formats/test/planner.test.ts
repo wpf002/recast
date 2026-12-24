@@ -34,6 +34,12 @@ describe('planConversion', () => {
     }
   });
 
+  it('keeps the page layout when turning a PDF into a word processor file', () => {
+    for (const to of ['docx', 'doc', 'odt'] as const) {
+      expect(planConversion('pdf', to)).toEqual([{ engine: 'office', from: 'pdf', to }]);
+    }
+  });
+
   it('refuses pairs that make no sense', () => {
     expect(planConversion('mp3', 'xlsx')).toBeNull();
     expect(planConversion('png', 'txt')).toBeNull();

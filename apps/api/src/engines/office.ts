@@ -2,6 +2,7 @@ import { mkdir, rename, writeFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { FormatId } from '@recast/formats';
+import { repairDocxLayout } from '../lib/docx-layout';
 import { firstTool, run } from '../lib/exec';
 import type { Engine, ProbeResult, StepContext, StepResult } from './types';
 
@@ -121,6 +122,7 @@ export const officeEngine: Engine = {
     });
     const output = join(ctx.dir, `output.${ctx.to}`);
     await rename(produced, output);
+    if (ctx.from === 'pdf' && ctx.to === 'docx') await repairDocxLayout(output);
     return { path: output, ext: ctx.to };
   },
 };

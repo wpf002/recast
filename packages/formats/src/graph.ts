@@ -91,8 +91,10 @@ export const EDGES: readonly Edge[] = [
     cost: 3,
   },
   { engine: 'office', from: ['pptx', 'ppt', 'odp'], to: ['pdf', 'pptx', 'ppt', 'odp'], cost: 3 },
-  // PDF import is approximate (text boxes, not flowing text), so it costs more.
-  { engine: 'office', from: ['pdf'], to: ['docx', 'odt', 'rtf'], cost: 5 },
+  // PDF import places every line in a text box: it keeps the look, but the text does not reflow.
+  // It has to stay cheaper than PDF -> HTML -> DOCX, which drops tables, columns, and colors.
+  // RTF is left out: LibreOffice stacks its pages on top of each other.
+  { engine: 'office', from: ['pdf'], to: ['docx', 'doc', 'odt'], cost: 3 },
 
   // Pandoc: markup in and out, plus Word/ODT/EPUB at the edges.
   {

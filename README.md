@@ -122,7 +122,7 @@ There are no accounts. A job id is a random UUID and acts as the only credential
 | `image`           | ImageMagick  | PNG, JPG, WEBP, GIF, TIFF, BMP, ICO, HEIC, AVIF, PSD, TGA, images to PDF                       |
 | `svg`             | rsvg-convert | SVG to PNG, PDF, EPS                                                                           |
 | `video` / `audio` | FFmpeg       | MP4, MOV, MKV, WEBM, AVI, GIF, MP3, WAV, FLAC, AAC, M4A, OGG, OPUS and more                    |
-| `office`          | LibreOffice  | Word, Excel, PowerPoint, OpenDocument, RTF, CSV, to each other and to PDF; PDF to DOCX/ODT/RTF |
+| `office`          | LibreOffice  | Word, Excel, PowerPoint, OpenDocument, RTF, CSV, to each other and to PDF; PDF to DOCX/DOC/ODT |
 | `markup`          | Pandoc       | Markdown, HTML, DOCX, EPUB, RST, LaTeX, Org, ODT, FB2                                          |
 | `pdf`             | Poppler      | PDF to PNG, JPG, TIFF, SVG, TXT, HTML. Multi-page results come back as one ZIP                 |
 | `archive`         | bsdtar       | ZIP, 7Z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, RAR (read)                                              |
@@ -132,10 +132,11 @@ There are no accounts. A job id is a random UUID and acts as the only credential
 
 The planner in `packages/formats` finds the cheapest chain of up to three steps, so DOCX to PNG runs LibreOffice then Poppler, and XLSX to JSON runs LibreOffice then the data engine. Pairs that make no sense (MP3 to XLSX) are not offered.
 
-Three things Recast works around:
+Four things Recast works around:
 
 - Linux distro builds of Pandoc cannot write DOCX, ODT, or EPUB under `--sandbox`. Recast tests each writer at startup and routes those through LibreOffice or Calibre when they fail.
 - LibreOffice's text export never finishes on a document with a table (seen with 26.8 on macOS). TXT goes through Pandoc or Poppler instead.
+- LibreOffice's PDF to DOCX export hides text behind shaded cells and clips line ends. `lib/docx-layout.ts` repairs the file. The result looks like the PDF, but each line is its own text box, so text does not reflow when edited.
 - Calibre's PDF output needs a headless browser engine, so ebook to PDF goes ebook, DOCX, PDF instead.
 
 ## Deploy
